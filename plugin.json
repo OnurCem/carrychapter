@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "carrychapter",
-  "version": "0.1.0",
-  "description": "Keep shared notes and decisions up to date across separate AI chats.",
+  "version": "0.3.0",
+  "description": "Keep topic plans, decisions, and shared Drive files in sync across separate AI chats.",
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/carrychapter/SKILL.md"
