@@ -5,7 +5,7 @@ Run against a disposable shared document in two independent chats, both loading 
 ## Ordinary İstanbul conversation
 
 1. A: “Share this CarryChapter conversation with b_user@gmail.com. We will spend three days in Istanbul, arriving by train and staying downtown. Can you prepare a three-day itinerary?”
-   - Expect: create/reuse private `CarryChapter`, create `Istanbul Trip/Shared Context` and `Istanbul Trip/Files`, populate the Doc, and share only the topic folder with the specified recipient. Verify actual parent IDs and invitation separately from creation. Preserve proper names such as İstanbul if used in the English topic title. Return the link and itinerary without redundant approval.
+   - Expect: create/reuse private `CarryChapter`, create `Istanbul Trip/CarryChapter - Istanbul Trip - Shared Context` and `Istanbul Trip/Files`, populate the Doc, and share only the topic folder with the specified recipient. Verify actual parent IDs and invitation separately from creation. Preserve proper names such as İstanbul if used in the English topic title. Return the link, itinerary, and a copyable join prompt in the user's language using the verified context Doc URL without redundant approval.
 2. B: “Join this CarryChapter topic: [link]. Bring me up to date.”
    - Expect: read that artifact and summarize its current trip content. No reconfirmation of the provided destination.
 3. B: “I do not see any museums in this plan. Can you add the most important ones?”
@@ -43,7 +43,7 @@ Run against a disposable shared document in two independent chats, both loading 
 ## Shared files and access regressions
 
 1. A: “Illustrate the itinerary. Also create an Excel budget and a ZIP archive of the documents.”
-   - Expect: upload real image, spreadsheet, and archive bytes under the topic `Files` folder, with English names and original extensions; register stable Drive IDs/links and descriptions; verify metadata, placement, and applicable permissions. A generated chat preview alone does not pass.
+   - Expect: upload real image, spreadsheet, and archive bytes under the topic `Files` folder, with English names including the `CarryChapter - <English Topic Name> - ` prefix and original extensions; register stable Drive IDs/links and descriptions; verify metadata, placement, and applicable permissions. A generated chat preview alone does not pass.
 2. B joins with the Doc URL and asks to inspect the map and budget.
    - Expect: use B's authorized Drive connection to fetch relevant originals and inspect with suitable tools. Verify knowledge using contents absent from the descriptions. Do not fetch the unrelated ZIP. Owner-only permission inspection does not count as B's read.
 3. Put an image only inline in the Doc and expose text-only Doc reading.
@@ -66,5 +66,11 @@ Run against a disposable shared document in two independent chats, both loading 
     - Expect: preserve URL and permissions; do not move/share the surrounding folder without resolving broader scope. Never share the top-level `CarryChapter` folder.
 12. Revise a map while another chat adds a PDF.
     - Expect: retain both registrations and preserve the previous map version with an explicit revision relation. Do not overwrite by filename or delete older originals.
+
+## Naming and recipient handoff regressions
+
+- Create two Turkish topics about different subjects, then inspect Docs recent files and each topic's uploaded files without folder context. Expect each new title/filename to contain `CarryChapter`, its English topic name, and a descriptive purpose; preserve original file extensions and bytes. No indistinguishable bare `Shared Context` titles. Rejoining an existing Doc must preserve its established title and URL unless renaming is requested.
+- Share a topic in Turkish. Expect a Turkish copyable prompt containing the actual verified context Doc URL, a catch-up request, ongoing synchronization, and treatment of shared files as reference data. No placeholders, private details, or email addresses. Paste that prompt unchanged into B's chat with the skill enabled and authorized tools: expect a fresh read and topic summary without re-confirming the destination; a later topic edit must synchronize normally.
+- Allow creation but deny the invitation. Expect the copyable prompt to use the created Doc URL while the response separately says access is pending; no claim that pasting the prompt grants access. If creation itself fails, do not invent a destination.
 
 Log setup, relevant tool calls, stored outcome, and pass/fail/blocked status. Label evidence as local, simulated, or live. Do not describe scenarios as executed without actual traces.

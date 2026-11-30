@@ -5,18 +5,18 @@ Use the host's available Drive/Docs tools and their actual schemas. Discover onl
 ## Set up a Drive topic
 
 1. **Resolve the destination.** Reuse known folder IDs. Otherwise find or create the owner's top-level `CarryChapter` folder. Match name, parent, and connected owner; if several candidates remain, resolve that ambiguity rather than selecting by name alone. Keep this folder private.
-2. **Create the topic space.** Create `<English Topic Name>` under `CarryChapter`, `Files` under the topic folder, and a Google Doc titled `Shared Context` inside the topic folder. If Doc creation cannot specify a parent, create it and move it using supported tools. Fetch metadata to verify each actual parent. Reuse verified partial setup on retry instead of duplicating folders or Docs.
+2. **Create the topic space.** Create `<English Topic Name>` under `CarryChapter`, `Files` under the topic folder, and a Google Doc titled `CarryChapter - <English Topic Name> - Shared Context` inside the topic folder. If Doc creation cannot specify a parent, create it and move it using supported tools. Fetch metadata to verify each actual parent. Reuse verified partial setup on retry instead of duplicating folders or Docs.
 3. **Share the topic.** Grant only the user-named participants the requested role on the topic folder (default editor). Inspect permissions where tools permit; children normally inherit folder access. Keep general access restricted. Do not assume inheritance for limited-access children, shortcuts, or items not actually inside the folder. An invitation is not proof of a recipient's successful file read.
-4. **Record and verify.** Populate the Doc, record `storage` below, and read it back. Return the context link and, when helpful, the topic folder link. Report any failed placement or sharing explicitly.
+4. **Record and verify.** Populate the Doc, record `storage` below, and read it back. Return the context link and, when helpful, the topic folder link. Report any failed placement or sharing explicitly. Include the main skill's ready-to-copy recipient prompt using the verified context Doc URL, even if the invitation remains pending; state that pending access separately.
 
-Use English names for every new folder, Google-native file title, and uploaded file. For example, use `Ankara Trip`, `Shared Context`, `Files`, `trip-map.png`, `budget.xlsx`, and `project-files.zip`. Preserve extensions and proper names. Translate only the destination name, not the contents or bytes. Use descriptive names and a version suffix when needed; never overwrite a different file merely because its name matches.
+Use English names for every new folder, Google-native file title, and uploaded file. Keep folder names such as `Ankara Trip` and `Files` concise. Prefix each document title and uploaded filename with `CarryChapter - <English Topic Name> - `: for example, `CarryChapter - Ankara Trip - Shared Context`, `CarryChapter - Ankara Trip - Trip Map.png`, `CarryChapter - Ankara Trip - Budget.xlsx`, and `CarryChapter - Ankara Trip - Project Files.zip`. This identifies the topic in Docs recent files, search results, and downloads without folder context. Preserve extensions and proper names. Translate only the destination name, not the contents or bytes. Use descriptive names and a version suffix when needed; never overwrite a different file merely because its name matches.
 
 For an existing topic, retain its context Doc and existing permissions. Do not create a replacement Doc or silently move existing content into a broader shared folder. A document-only invitation does not authorize exposing other files. If adopting folders would broaden access to existing content, resolve that sharing scope first. Reuse an existing verified topic folder when joining through either its link or its context Doc.
 
 ## Publish a generated or uploaded file
 
 1. **Identify the original.** Include outputs and user-provided files intended for the connected topic, regardless of type: images, PDF, Office files, code, archives, audio, video, or 3D models. Exclude private/unrelated material. Obtain a real readable local file or host-supported file reference. A chat preview, `sandbox:` link, temporary signed URL, or another provider's private file ID is not a portable shared original. If bytes cannot be obtained through authorized tools, leave the transfer pending.
-2. **Upload the bytes.** Upload the original to the verified topic `Files` folder with an English destination name, original extension, and appropriate MIME type. Preserve the original format; add a converted copy only when useful or requested. Honor host size/type limits and approval requirements. Never pass a local path from one host as though it were readable in another.
+2. **Upload the bytes.** Upload the original to the verified topic `Files` folder with the `CarryChapter - <English Topic Name> - <Descriptive Name>` naming pattern, original extension, and appropriate MIME type. Preserve the original format; add a converted copy only when useful or requested. Honor host size/type limits and approval requirements. Never pass a local path from one host as though it were readable in another.
 3. **Verify the stored file.** Fetch its Drive metadata using the returned ID. Check parent, name, type and size when available, and applicable access. Verify bytes by download/checksum if tools support it. Match an existing recorded file ID or verified checksum before retrying an uncertain upload; filenames alone do not prove identity. Reuse an already stored correct original rather than uploading duplicates.
 4. **Register the reference.** Re-read the latest Doc and merge a `files` entry containing ID, stable authenticated Drive URL, English name, MIME type, concise description, and related plan IDs when relevant. Record a version or `supersedes` for revised outputs and preserve earlier versions unless removal was requested. Read back the entry. Add an inline image preview only as an optional extra, never as the only representation.
 
@@ -41,7 +41,7 @@ files:
   trip.map.v1:
     drive_file_id: "<file ID>"
     url: "<stable Drive URL>"
-    name: trip-map.png
+    name: CarryChapter - Ankara Trip - Trip Map.png
     mime_type: image/png
     description: Illustrated itinerary map
     related_items: [day1.route]

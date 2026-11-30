@@ -7,7 +7,9 @@ Keep one topic's working state and original files usable across separate AI conv
 ## Required outcomes
 
 - Preserve fresh reads, targeted merges, decisions versus proposals, privacy, and verified writes.
-- For new Drive topics, use a private `CarryChapter` root, a per-topic shared folder with an English name, `Shared Context`, and `Files`.
+- For new Drive topics, use a private `CarryChapter` root, a per-topic shared folder with an English name, `CarryChapter - <English Topic Name> - Shared Context`, and `Files`.
+- Include `CarryChapter` and the English topic name in every new document title and uploaded filename so it is recognizable outside its folder. Preserve established names unless renaming is requested.
+- After creation/sharing, provide a copyable recipient prompt in the user's language with the verified context destination, catch-up request, and ongoing topic synchronization. State access prerequisites and pending invitations separately; the prompt grants no access.
 - Name every newly created Drive item in English; preserve proper names, extensions, original bytes, and the conversation language.
 - Place the context Doc and originals inside the verified topic hierarchy. Share only with explicitly named recipients and honor narrower restrictions.
 - Keep stable file IDs and authenticated links in the Doc. Retrieve originals separately when needed; do not equate embedded previews, captions, or anonymous URL fetches with original-file access.
