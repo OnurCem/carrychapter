@@ -23,17 +23,17 @@ You can write in your preferred language. New Drive folder names, document title
 
 ## Install
 
-Download packages from [the latest release](https://github.com/OnurCem/carrychapter/releases/latest). Every participant needs their own installation and connected tools; installing CarryChapter for the owner does not install it for anyone else.
+Every participant needs CarryChapter enabled in their own client and their own connected tools; enabling it for the owner does not enable it for anyone else.
 
 | Client | Installation |
 | --- | --- |
-| Claude | Download `carrychapter-claude.zip` and upload it through the client's Skills settings. Enable the skill and connect Google Workspace with the needed Docs/Drive actions. |
-| ChatGPT | Download `carrychapter-openai.zip` and import it on a surface that supports plugin upload. Enable CarryChapter and connect Google Drive. Plugin upload availability depends on the surface/account; downloading the ZIP alone does not install it. |
+| Claude | Enable CarryChapter in your client's Skills settings once it is available there, and connect Google Workspace with the needed Docs/Drive actions. |
+| ChatGPT | Use a surface where the CarryChapter plugin is available, enable it, and connect Google Drive. Availability depends on the surface and account. |
 | Codex, Claude Code, and other agents supporting skills | Run `npx skills add https://github.com/OnurCem/carrychapter` and select the target agent. Enable the host's Docs/Drive tools, or use a shared Markdown file accessible to that agent. |
 
 The owner needs tools for creating, editing, and sharing the topic. Participants need read access to catch up and write access to contribute. File transfers additionally need upload/download tools. Available actions depend on the client, connector, and Google permissions; installing the skill does not add missing connector capabilities.
 
-To update, install the new release in each client. Existing installations do not update just because the GitHub repository changed.
+Keep CarryChapter up to date in each client. Existing installations do not update just because the GitHub repository changed.
 
 ## How to use
 
